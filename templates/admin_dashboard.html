@@ -1,0 +1,44 @@
+{% extends "_admin_layout.html" %}
+{% block title %}Admin Dashboard · FitSphere{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Dashboard</h1><div class="sub">Welcome back, Admin · Here's how FitSphere is doing today.</div></div>
+</div>
+
+<div class="banner">
+  <div class="text">
+    <h3>Train. Track. Transform.</h3>
+    <p>A calm, premium workspace to manage every member, batch and trainer — built for your gym.</p>
+    <div style="margin-top:14px"><a href="{{ url_for('add_member') }}" class="btn btn-primary btn-sm">+ Add Member</a></div>
+  </div>
+  <img src="{{ url_for('static', filename='img/dashboard.jpg') }}" alt="Gym">
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="label">Total Members</div><div class="val">{{ stats.total }}</div></div>
+  <div class="stat blue"><div class="label">Active</div><div class="val">{{ stats.active }}</div></div>
+  <div class="stat"><div class="label">Morning Batch</div><div class="val">{{ stats.morning }}</div></div>
+  <div class="stat blue"><div class="label">Evening Batch</div><div class="val">{{ stats.evening }}</div></div>
+  <div class="stat"><div class="label">Trainers</div><div class="val">{{ stats.trainers }}</div></div>
+  <div class="stat blue"><div class="label">Attendance %</div><div class="val">{{ stats.att_pct }}%</div></div>
+  <div class="stat"><div class="label">Inactive</div><div class="val">{{ stats.inactive }}</div></div>
+  <div class="stat blue"><div class="label">No-shows</div><div class="val">{{ noshow|length }}</div></div>
+</div>
+
+<div class="split">
+  <div class="card">
+    <h2>✅ Registered & Attending</h2>
+    <table><thead><tr><th>Name</th><th>Batch</th><th>Attendance</th></tr></thead><tbody>
+    {% for r in attending %}<tr><td>{{r.name}}</td><td>{{r.batch}}</td><td><span class="badge green">{{r.pct}}%</span></td></tr>
+    {% else %}<tr><td colspan="3" style="color:var(--muted)">No data yet</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2>⚠️ Registered but Not Showing Up</h2>
+    <table><thead><tr><th>Name</th><th>Batch</th><th>Attendance</th></tr></thead><tbody>
+    {% for r in noshow %}<tr><td>{{r.name}}</td><td>{{r.batch}}</td><td><span class="badge red">{{r.pct}}%</span></td></tr>
+    {% else %}<tr><td colspan="3" style="color:var(--muted)">Everyone showing up 🎉</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

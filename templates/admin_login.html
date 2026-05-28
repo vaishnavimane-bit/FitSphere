@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin Login · FitSphere{% endblock %}
+{% block body %}
+<nav class="nav"><a href="{{ url_for('home') }}" class="logo">Fit<span>Sphere</span>.</a>
+<div class="nav-links"><a href="{{ url_for('member_login') }}">Member Login</a></div></nav>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Admin Portal 🔐</h2>
+    <p class="sub"></p>
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+    <form method="post">
+      <div class="form-group"><label>Username</label><input class="form-control" name="username" required></div>
+      <div class="form-group"><label>Password</label><input class="form-control" type="password" name="password" required></div>
+      <button class="btn btn-primary" style="width:100%">Login as Admin</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

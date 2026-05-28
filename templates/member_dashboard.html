@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard · FitSphere{% endblock %}
+{% block body %}
+<nav class="nav"><a href="{{ url_for('home') }}" class="logo">Fit<span>Sphere</span>.</a>
+<div class="nav-links"><span style="color:var(--muted);margin-right:14px">Hi, {{m.name}} 👋</span><a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Logout</a></div></nav>
+
+<div class="main" style="padding:32px 6%">
+  <div class="page-head"><div><h1>Welcome, {{m.name}}</h1><div class="sub">Member #{{m.member_id}} · {{m.batch}} batch · Joined {{m.join_date}}</div></div></div>
+
+  <div class="banner">
+    <div class="text">
+      <h3>Keep showing up. 💪</h3>
+      <p>Consistency builds transformation. Check in for today's session and crush your goals.</p>
+    </div>
+    <img src="{{ url_for('static', filename='img/dashboard.jpg') }}" alt="Gym">
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h2>My Trainer Assignments</h2>
+      <table><thead><tr><th>Trainer</th><th>Batch</th><th>Time</th></tr></thead><tbody>
+      {% for a in assign %}<tr><td>{{a.trainer_name}}</td><td>{{a.batch}}</td><td>{{a.session_time}}</td></tr>
+      {% else %}<tr><td colspan="3" style="color:var(--muted)">No trainer assigned yet</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h2>My Recent Attendance</h2>
+      <table><thead><tr><th>Date</th><th>Session</th><th>Status</th></tr></thead><tbody>
+      {% for a in att %}<tr><td>{{a.date}}</td><td>{{a.session}}</td>
+        <td><span class="badge {% if a.status=='Present' %}green{% else %}red{% endif %}">{{a.status}}</span></td></tr>
+      {% else %}<tr><td colspan="3" style="color:var(--muted)">No records yet</td></tr>{% endfor %}
+      </tbody></table>
+    </div>
+  </div>
+</div>
+{% endblock %}

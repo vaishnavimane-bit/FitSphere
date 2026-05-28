@@ -1,0 +1,32 @@
+{% extends "_admin_layout.html" %}
+{% block title %}Payments{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Payments</h1></div>
+<div class="split">
+  <div class="card">
+    <h2>Record Payment</h2>
+    <form method="post">
+      <div class="form-group"><label>Member</label>
+        <select class="form-control" name="member_id" required>
+          {% for m in members %}<option value="{{m.member_id}}">{{m.name}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="row2">
+        <div class="form-group"><label>Amount (₹)</label><input class="form-control" type="number" step="0.01" name="amount" required></div>
+        <div class="form-group"><label>Date</label><input class="form-control" type="date" name="date" value="{{today}}" required></div>
+      </div>
+      <div class="form-group"><label>Payment Mode</label>
+        <select class="form-control" name="payment_mode"><option>Cash</option><option>UPI</option><option>Card</option><option>Net Banking</option></select>
+      </div>
+      <button class="btn btn-primary">Save Payment</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Payment History</h2>
+    <table><thead><tr><th>ID</th><th>Member</th><th>Amount</th><th>Date</th><th>Mode</th></tr></thead><tbody>
+    {% for p in rows %}<tr><td>#{{p.payment_id}}</td><td>{{p.name}}</td><td>₹{{p.amount}}</td><td>{{p.date}}</td><td>{{p.payment_mode}}</td></tr>
+    {% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

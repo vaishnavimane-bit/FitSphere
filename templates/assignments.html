@@ -1,0 +1,38 @@
+{% extends "_admin_layout.html" %}
+{% block title %}Trainer Assignments{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Trainer Assignments</h1></div>
+<div class="split">
+  <div class="card">
+    <h2>Assign Trainer</h2>
+    <form method="post">
+      <div class="form-group"><label>Member</label>
+        <select class="form-control" name="member_id" required>
+          {% for m in members %}<option value="{{m.member_id}}">{{m.name}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="form-group"><label>Trainer</label>
+        <select class="form-control" name="trainer_id" required>
+          {% for t in trainers %}<option value="{{t.trainer_id}}">{{t.trainer_name}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="row2">
+        <div class="form-group"><label>Batch</label>
+          <select class="form-control" name="batch"><option>Morning</option><option>Evening</option></select>
+        </div>
+        <div class="form-group"><label>Session Time</label><input class="form-control" name="session_time" placeholder="7:00 AM" required></div>
+      </div>
+      <button class="btn btn-primary">+ Assign</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Current Assignments</h2>
+    <table><thead><tr><th>Member</th><th>Trainer</th><th>Batch</th><th>Time</th><th></th></tr></thead><tbody>
+    {% for r in rows %}
+      <tr><td>{{r.member}}</td><td>{{r.trainer}}</td><td>{{r.batch}}</td><td>{{r.session_time}}</td>
+      <td><a href="{{ url_for('delete_assignment', aid=r.assign_id) }}" class="btn btn-danger btn-sm">×</a></td></tr>
+    {% else %}<tr><td colspan="5" style="color:var(--muted)">No assignments yet</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

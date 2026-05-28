@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}FitSphere — Train. Track. Transform.{% endblock %}
+{% block body %}
+<div class="marquee">
+  <div class="marquee-track">
+    <span>🔥 Join Today & Get 20% Off</span>
+    <span>💪 Morning Batch Offers Available</span>
+    <span>⚡ Personal Trainer Packages Open</span>
+    <span>🏋️ Limited Membership Discounts</span>
+    <span>🥗 Free Diet Plan with Annual Membership</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="logo">Fit<span>Sphere</span>.</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="{{ url_for('member_login') }}">Login</a>
+    <a href="{{ url_for('admin_login') }}">Admin</a>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Join Now</a>
+  </div>
+</nav>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% for c,m in msgs %}<div class="flash {{c}}" style="margin:14px 6%">{{m}}</div>{% endfor %}
+{% endwith %}
+
+<section class="hero">
+  <div>
+    <h1>Train.<br>Track. <em>Transform.</em></h1>
+    <p>FitSphere is the premium membership platform built for modern gyms. Manage members, trainers, batches and attendance — all in one calm, beautiful space.</p>
+    <div>
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Join Now →</a>
+      &nbsp;
+      <a href="{{ url_for('admin_login') }}" class="btn btn-outline">Admin Login</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="{{ url_for('static', filename='img/hero.jpg') }}" alt="Premium gym interior">
+  </div>
+</section>
+
+<section class="strip" id="features">
+  <div class="feature"><div class="icon">🏋️</div><h3>Smart Membership</h3><p>Onboard members in seconds with batch assignment & plan tracking.</p></div>
+  <div class="feature"><div class="icon">📊</div><h3>Live Dashboard</h3><p>Active members, batches, attendance % — at one glance.</p></div>
+  <div class="feature"><div class="icon">👟</div><h3>Attendance</h3><p>Mark daily attendance and detect inactive members automatically.</p></div>
+  <div class="feature"><div class="icon">💳</div><h3>Payments & Plans</h3><p>Monthly, Quarterly, Annual — record every payment cleanly.</p></div>
+</section>
+
+<footer style="padding:30px 6%;text-align:center;color:var(--muted);font-size:13px;background:#fff;border-top:1px solid #efe7df">
+  © FitSphere 2026 · Built for DBMS · Train. Track. Transform.
+</footer>
+{% endblock %}

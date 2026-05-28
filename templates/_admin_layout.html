@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="logo">Fit<span>Sphere</span>.</div>
+    <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+    <a href="{{ url_for('members') }}">👥 Members</a>
+    <a href="{{ url_for('trainers') }}">🧑‍🏫 Trainers</a>
+    <a href="{{ url_for('assignments') }}">🔗 Assignments</a>
+    <a href="{{ url_for('batches') }}">⏱️ Batches</a>
+    <a href="{{ url_for('attendance') }}">✅ Attendance</a>
+    <a href="{{ url_for('plans') }}">💳 Plans</a>
+    <a href="{{ url_for('payments') }}">💰 Payments</a>
+    <a href="{{ url_for('logout') }}" style="margin-top:20px;color:#c0594a">↩ Logout</a>
+  </aside>
+  <main class="main">
+    {% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

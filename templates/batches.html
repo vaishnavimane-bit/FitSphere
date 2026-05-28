@@ -1,0 +1,23 @@
+{% extends "_admin_layout.html" %}
+{% block title %}Batches{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Batch Management</h1><div class="sub">Morning 6–8 AM · Evening 5–8 PM</div></div></div>
+<div class="split">
+  <div class="card">
+    <h2>🌅 Morning Batch ({{morning|length}})</h2>
+    <table><thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead><tbody>
+    {% for m in morning %}<tr><td>{{m.name}}</td><td>{{m.phone}}</td>
+      <td><span class="badge {% if m.status=='Active' %}green{% else %}red{% endif %}">{{m.status}}</span></td></tr>
+    {% else %}<tr><td colspan="3" style="color:var(--muted)">Empty batch</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2>🌇 Evening Batch ({{evening|length}})</h2>
+    <table><thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead><tbody>
+    {% for m in evening %}<tr><td>{{m.name}}</td><td>{{m.phone}}</td>
+      <td><span class="badge {% if m.status=='Active' %}green{% else %}red{% endif %}">{{m.status}}</span></td></tr>
+    {% else %}<tr><td colspan="3" style="color:var(--muted)">Empty batch</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}
