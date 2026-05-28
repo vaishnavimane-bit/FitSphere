@@ -341,4 +341,4 @@ def payments():
     return render_template("payments.html", rows=rows, members=members, today=date.today().isoformat())
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000)
